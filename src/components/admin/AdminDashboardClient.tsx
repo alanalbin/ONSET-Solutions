@@ -190,7 +190,6 @@ export function AdminDashboardClient({
       "Phone",
       "Industry",
       "Solution",
-      "Budget",
       "Preferred Contact",
       "Status",
       "Date",
@@ -205,7 +204,6 @@ export function AdminDashboardClient({
         e.phone,
         e.industry,
         e.solutionType,
-        e.budget,
         e.preferredContact,
         e.status,
         e.createdAt,
@@ -747,7 +745,6 @@ export function AdminDashboardClient({
                       <tr>
                         <th className="px-5 py-4">Client</th>
                         <th className="px-5 py-4">Industry / Solution</th>
-                        <th className="px-5 py-4">Budget</th>
                         <th className="px-5 py-4">Status</th>
                         <th className="px-5 py-4">Date</th>
                         <th className="px-5 py-4 text-right">Actions</th>
@@ -756,7 +753,7 @@ export function AdminDashboardClient({
                     <tbody className="divide-y divide-slate-900/8 dark:divide-white/8">
                       {filteredEnquiries.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="px-5 py-10 text-center text-slate-500">
+                          <td colSpan={5} className="px-5 py-10 text-center text-slate-500">
                             No matching enquiries found.
                           </td>
                         </tr>
@@ -771,7 +768,6 @@ export function AdminDashboardClient({
                               <p className="font-medium">{e.solutionType}</p>
                               <p className="text-xs text-slate-500">{e.industry}</p>
                             </td>
-                            <td className="px-5 py-4 text-xs font-medium">{e.budget}</td>
                             <td className="px-5 py-4">
                               <select
                                 value={e.status}
@@ -1207,7 +1203,6 @@ export function AdminDashboardClient({
               <div><span className="text-slate-500">Phone:</span> <strong>{activeEnquiry.phone}</strong></div>
               <div><span className="text-slate-500">Industry:</span> <strong>{activeEnquiry.industry}</strong></div>
               <div><span className="text-slate-500">Solution:</span> <strong>{activeEnquiry.solutionType}</strong></div>
-              <div><span className="text-slate-500">Budget:</span> <strong>{activeEnquiry.budget}</strong></div>
               <div><span className="text-slate-500">Preferred:</span> <strong>{activeEnquiry.preferredContact}</strong></div>
             </div>
 

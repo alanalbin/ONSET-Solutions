@@ -18,15 +18,6 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import type { IndustrySolution, ServiceItem, SiteContent } from "@/types";
 
-const BUDGET_OPTIONS = [
-  "Under $2,500",
-  "$2,500 – $5,000",
-  "$5,000 – $15,000",
-  "$15,000 – $30,000",
-  "$30,000+",
-  "Not sure yet",
-];
-
 export function ContactSection({
   content,
   services,
@@ -48,7 +39,6 @@ export function ContactSection({
     industry: industries[0]?.name || "Healthcare",
     solutionType: services[0]?.title || "Website Development",
     description: "",
-    budget: "$5,000 – $15,000",
     preferredContact: "WhatsApp" as "Email" | "Phone" | "WhatsApp",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -98,7 +88,6 @@ export function ContactSection({
         industry: industries[0]?.name || "Healthcare",
         solutionType: services[0]?.title || "Website Development",
         description: "",
-        budget: "$5,000 – $15,000",
         preferredContact: "WhatsApp",
       });
     } catch {
@@ -267,41 +256,26 @@ export function ContactSection({
                     </div>
                   </div>
 
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="budget" className={labelCls}>Estimated Budget *</label>
-                      <select
-                        id="budget"
-                        value={form.budget}
-                        onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                        className={`${inputCls} dark:[color-scheme:dark]`}
-                      >
-                        {BUDGET_OPTIONS.map((b) => (
-                          <option key={b} value={b}>{b}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <span className={labelCls}>Preferred Contact *</span>
-                      <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-black/[0.08] bg-black/[0.025] p-1 dark:border-white/[0.1] dark:bg-white/[0.03]">
-                        {(["WhatsApp", "Email", "Phone"] as const).map((method) => {
-                          const active = form.preferredContact === method;
-                          return (
-                            <button
-                              key={method}
-                              type="button"
-                              onClick={() => setForm({ ...form, preferredContact: method })}
-                              className={`rounded-lg py-2 text-xs font-medium transition-all ${
-                                active
-                                  ? "bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#09090b]"
-                                  : "text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-white"
-                              }`}
-                            >
-                              {method}
-                            </button>
-                          );
-                        })}
-                      </div>
+                  <div>
+                    <span className={labelCls}>Preferred Contact Method *</span>
+                    <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-black/[0.08] bg-black/[0.025] p-1 dark:border-white/[0.1] dark:bg-white/[0.03]">
+                      {(["WhatsApp", "Email", "Phone"] as const).map((method) => {
+                        const active = form.preferredContact === method;
+                        return (
+                          <button
+                            key={method}
+                            type="button"
+                            onClick={() => setForm({ ...form, preferredContact: method })}
+                            className={`rounded-lg py-2.5 text-xs font-medium transition-all ${
+                              active
+                                ? "bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#09090b]"
+                                : "text-[#6e6e73] hover:text-[#1d1d1f] dark:text-[#a1a1a6] dark:hover:text-white"
+                            }`}
+                          >
+                            {method}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 

@@ -39,7 +39,6 @@ export async function notifyNewEnquiry(enquiry: EnquiryItem): Promise<void> {
           `Phone: ${enquiry.phone}`,
           `Industry: ${enquiry.industry}`,
           `Solution Type: ${enquiry.solutionType}`,
-          `Estimated Budget: ${enquiry.budget}`,
           `Preferred Contact: ${enquiry.preferredContact}`,
           ``,
           `Description:`,

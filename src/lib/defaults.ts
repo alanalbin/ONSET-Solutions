@@ -242,8 +242,8 @@ export const DEFAULT_INDUSTRIES: IndustrySolution[] = [
       "Appointment reminders",
       "Patient management dashboard",
     ],
-    metricLabel: "Reduction in no-shows",
-    metricValue: "42%",
+    metricLabel: "",
+    metricValue: "",
     order: 1,
   },
   {
@@ -262,8 +262,8 @@ export const DEFAULT_INDUSTRIES: IndustrySolution[] = [
       "Attendance management",
       "Fee management",
     ],
-    metricLabel: "Faster admission processing",
-    metricValue: "3.4×",
+    metricLabel: "",
+    metricValue: "",
     order: 2,
   },
   {
@@ -282,8 +282,8 @@ export const DEFAULT_INDUSTRIES: IndustrySolution[] = [
       "Online ordering",
       "Customer enquiry systems",
     ],
-    metricLabel: "Average online order lift",
-    metricValue: "+68%",
+    metricLabel: "",
+    metricValue: "",
     order: 3,
   },
   {
@@ -302,8 +302,8 @@ export const DEFAULT_INDUSTRIES: IndustrySolution[] = [
       "Table reservations",
       "Online food ordering",
     ],
-    metricLabel: "Direct booking share",
-    metricValue: "74%",
+    metricLabel: "",
+    metricValue: "",
     order: 4,
   },
   {
@@ -321,8 +321,8 @@ export const DEFAULT_INDUSTRIES: IndustrySolution[] = [
       "CRM systems",
       "Custom business applications",
     ],
-    metricLabel: "Time-to-market saved",
-    metricValue: "45%",
+    metricLabel: "",
+    metricValue: "",
     order: 5,
   },
   {
@@ -340,8 +340,8 @@ export const DEFAULT_INDUSTRIES: IndustrySolution[] = [
       "Delivery management",
       "Fleet management dashboards",
     ],
-    metricLabel: "On-time delivery rate",
-    metricValue: "96.4%",
+    metricLabel: "",
+    metricValue: "",
     order: 6,
   },
 ];
@@ -351,20 +351,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     id: "prj-clinic",
     slug: "medicare-clinic-booking",
     title: "Clinic Appointment Booking Website",
-    client: "CarePulse Multispeciality Clinic",
+    client: "",
     industry: "Healthcare",
     category: "Healthcare",
     shortDescription:
       "Full-stack appointment scheduling platform with real-time doctor slot availability, patient self-registration, and automated WhatsApp reminders.",
     challenge:
-      "Front-desk staff were overwhelmed by phone bookings, causing double-booked slots and a high no-show rate across 14 consulting doctors.",
+      "Front-desk staff were overwhelmed by phone bookings, causing double-booked slots and missed appointments.",
     solution:
       "Built a responsive Next.js booking portal synced with doctor calendars, digital patient intake forms, instant WhatsApp/SMS confirmation, and an internal queue dashboard.",
-    outcomes: [
-      "42% drop in missed appointments within 90 days",
-      "65% of bookings shifted to self-service online scheduling",
-      "Average front-desk call handling reduced by 3 hours daily",
-    ],
+    outcomes: [],
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "WhatsApp API", "Tailwind CSS"],
     imageUrl: "/images/projects/clinic-booking.jpg",
     liveUrl: "https://example.com/carepulse",
@@ -376,20 +372,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     id: "prj-ecommerce",
     slug: "aura-ecommerce-platform",
     title: "E-commerce Platform",
-    client: "Aura Living & Furnishings",
+    client: "",
     industry: "Retail & Businesses",
     category: "E-Commerce",
     shortDescription:
       "High-converting minimalist storefront featuring curated collections, instant cart drawers, Razorpay checkout, and live inventory sync.",
     challenge:
-      "Their legacy template storefront suffered from slow mobile load times, poor search discoverability, and manual stock reconciliation.",
+      "Legacy template storefronts often suffer from slow mobile load times, poor search discoverability, and manual stock reconciliation.",
     solution:
       "Engineered a headless commerce experience with blazing-fast image optimization, smart category filtering, automated GST invoicing, and real-time stock alerts.",
-    outcomes: [
-      "Sub-second page transitions and 97 Lighthouse performance score",
-      "+68% increase in completed mobile checkouts",
-      "Zero oversold SKU incidents after live ERP sync",
-    ],
+    outcomes: [],
     technologies: ["Next.js", "React", "Supabase", "Stripe / Razorpay", "Framer Motion"],
     imageUrl: "/images/projects/ecommerce-platform.jpg",
     liveUrl: "https://example.com/aura",
@@ -401,20 +393,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     id: "prj-school",
     slug: "brightbridge-school-portal",
     title: "School Management Portal",
-    client: "BrightBridge Academy",
+    client: "",
     industry: "Education",
     category: "Education",
     shortDescription:
       "Unified academic command center handling online admissions, daily attendance tracking, fee collection, report cards, and parent notifications.",
     challenge:
-      "Teachers maintained attendance and grading in disconnected spreadsheets, while parents had no real-time visibility into fees or academic progress.",
+      "Managing attendance, admissions, and fee records in disconnected spreadsheets slows down staff and limits parent visibility.",
     solution:
       "Delivered a role-based portal for administrators, teachers, students, and parents with analytics dashboards, automated fee receipts, and instant announcements.",
-    outcomes: [
-      "3.4× faster annual admission processing cycle",
-      "94% parent portal adoption within the first semester",
-      "100% digital fee reconciliation with downloadable PDF receipts",
-    ],
+    outcomes: [],
     technologies: ["React", "TypeScript", "Node.js", "PostgreSQL", "Recharts"],
     imageUrl: "/images/projects/school-portal.jpg",
     liveUrl: "https://example.com/brightbridge",
@@ -426,20 +414,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     id: "prj-corporate",
     slug: "veridian-corporate-website",
     title: "Corporate Business Website",
-    client: "Veridian Infrastructure Group",
+    client: "",
     industry: "Corporate & Startups",
     category: "Corporate",
     shortDescription:
       "Flagship enterprise web presence with interactive project maps, investor resources, headless CMS editing, and lead routing automation.",
     challenge:
-      "An outdated static website failed to reflect the company's regional scale and generated poorly qualified enquiries with slow follow-up.",
+      "Outdated static websites fail to reflect modern scale and often generate poorly qualified enquiries with slow follow-up.",
     solution:
       "Designed a crisp architectural digital experience with bespoke motion choreography, structured CMS publishing, and automated CRM lead qualification.",
-    outcomes: [
-      "2.7× growth in qualified enterprise project enquiries",
-      "Marketing team updates pages in minutes without developer help",
-      "Expanded organic search traffic across 18 core service keywords",
-    ],
+    outcomes: [],
     technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "CMS", "Resend"],
     imageUrl: "/images/projects/corporate-website.svg",
     liveUrl: "https://example.com/veridian",
@@ -451,20 +435,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     id: "prj-restaurant",
     slug: "saffron-restaurant-ordering",
     title: "Restaurant Online Ordering System",
-    client: "Saffron Table Bistro",
+    client: "",
     industry: "Hospitality",
     category: "Hospitality",
     shortDescription:
       "Commission-free digital dining platform combining QR table reservations, live menu customization, kitchen order tickets, and direct delivery tracking.",
     challenge:
-      "High third-party marketplace commissions eroded margins while peak-hour phone reservations led to long wait times and lost diners.",
+      "High third-party marketplace commissions erode margins while peak-hour phone reservations create long wait times.",
     solution:
       "Created a mobile-first ordering & table reservation suite with real-time kitchen display sync, loyalty promos, and automated WhatsApp order status updates.",
-    outcomes: [
-      "74% of repeat orders shifted to direct commission-free channels",
-      "28% higher average order value via smart pairing suggestions",
-      "Faster table turnover with automated reservation reminders",
-    ],
+    outcomes: [],
     technologies: ["Next.js", "TypeScript", "PWA", "WhatsApp API", "Stripe"],
     imageUrl: "/images/projects/restaurant-ordering.jpg",
     liveUrl: "https://example.com/saffron",
@@ -476,20 +456,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     id: "prj-inventory",
     slug: "fleetgrid-inventory-dashboard",
     title: "Inventory Management Dashboard",
-    client: "FleetGrid Supply Logistics",
+    client: "",
     industry: "Transport & Logistics",
     category: "Logistics",
     shortDescription:
       "Dark-mode operational dashboard tracking warehouse stock levels, supplier reorders, live fleet telemetry, and dispatch KPIs in real time.",
     challenge:
-      "Operations managers lacked unified visibility between regional warehouses and active delivery trucks, leading to costly stockouts and route delays.",
+      "Operations managers often lack unified visibility between regional warehouses and active delivery trucks, leading to stockouts and delays.",
     solution:
       "Engineered a high-density command dashboard with live socket feeds, automated low-stock alerts, barcode scanning workflows, and downloadable executive reports.",
-    outcomes: [
-      "96.4% on-time dispatch fulfillment accuracy",
-      "31% decrease in emergency replenishment shipping costs",
-      "Unified multi-warehouse inventory visibility in a single screen",
-    ],
+    outcomes: [],
     technologies: ["Next.js", "TypeScript", "Supabase Realtime", "Node.js", "Tailwind CSS"],
     imageUrl: "/images/projects/inventory-dashboard.jpg",
     liveUrl: "https://example.com/fleetgrid",

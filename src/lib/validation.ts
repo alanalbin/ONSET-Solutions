@@ -8,7 +8,7 @@ export const enquirySchema = z.object({
   industry: z.string().trim().min(2, "Please select an industry").max(80),
   solutionType: z.string().trim().min(2, "Please select a solution type").max(100),
   description: z.string().trim().min(10, "Please tell us a bit more about your project").max(3000),
-  budget: z.string().trim().min(1, "Please select an estimated budget").max(80),
+  budget: z.string().trim().max(80).optional().default(""),
   preferredContact: z.enum(["Email", "Phone", "WhatsApp"]),
 });
 
