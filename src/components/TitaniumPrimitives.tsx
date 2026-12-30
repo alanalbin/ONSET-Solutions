@@ -23,13 +23,14 @@ export function Magnetic({
   const springY = useSpring(y, { stiffness: 260, damping: 20, mass: 0.4 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
-    x.set(dx * strength);
-    y.set(dy * strength);
+    x.set(dx * Math.min(strength, 0.16));
+    y.set(dy * Math.min(strength, 0.16));
   };
 
   const handleLeave = () => {
@@ -57,7 +58,7 @@ export function TiltCard({
   children,
   className,
   onClick,
-  maxTilt = 4.5,
+  maxTilt = 2.2,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -69,13 +70,14 @@ export function TiltCard({
   const my = useMotionValue(0.5);
   const [hovered, setHovered] = useState(false);
 
-  const rotateX = useSpring(useTransform(my, [0, 1], [maxTilt, -maxTilt]), {
-    stiffness: 220,
-    damping: 24,
+  const safeTilt = Math.min(maxTilt, 2.4);
+  const rotateX = useSpring(useTransform(my, [0, 1], [safeTilt, -safeTilt]), {
+    stiffness: 200,
+    damping: 28,
   });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-maxTilt, maxTilt]), {
-    stiffness: 220,
-    damping: 24,
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-safeTilt, safeTilt]), {
+    stiffness: 200,
+    damping: 28,
   });
 
   const spotlight = useTransform(

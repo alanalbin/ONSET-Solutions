@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 export function TopScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
-    restDelta: 0.001,
+    stiffness: 260,
+    damping: 34,
+    restDelta: 0.002,
   });
 
   return (
@@ -31,8 +31,8 @@ export function TopScrollProgressBar() {
 }
 
 /**
- * Word-by-word 3D perspective editorial headline reveal.
- * Words emerge individually out of a clean masked horizon with rotateX & subtle Z-pop.
+ * Crisp word-by-word masked 3D editorial headline reveal.
+ * Calm, smooth, zero overshoot or clipping.
  */
 export function WordReveal3D({
   text,
@@ -62,40 +62,22 @@ export function WordReveal3D({
       {words.map((word, idx) => (
         <span
           key={`${word}-${idx}`}
-          className="inline-block overflow-hidden pb-[0.08em] [perspective:900px]"
+          className="inline-block overflow-hidden pb-[0.08em]"
         >
           <motion.span
-            initial={{
-              opacity: 0,
-              y: "105%",
-              rotateX: 46,
-              scale: 0.92,
-            }}
+            initial={{ opacity: 0, y: "75%" }}
             {...(immediate
-              ? {
-                  animate: {
-                    opacity: 1,
-                    y: "0%",
-                    rotateX: 0,
-                    scale: 1,
-                  },
-                }
+              ? { animate: { opacity: 1, y: "0%" } }
               : {
-                  whileInView: {
-                    opacity: 1,
-                    y: "0%",
-                    rotateX: 0,
-                    scale: 1,
-                  },
+                  whileInView: { opacity: 1, y: "0%" },
                   viewport: { once: true, amount: "some" },
                 })}
             transition={{
-              duration: 0.76,
-              delay: delay + idx * 0.055,
-              ease: [0.16, 1, 0.3, 1],
+              duration: 0.58,
+              delay: delay + idx * 0.04,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            style={{ transformOrigin: "center bottom" }}
-            className={cn("inline-block will-change-transform", wordClassName)}
+            className={cn("inline-block", wordClassName)}
           >
             {word}
           </motion.span>
@@ -106,17 +88,15 @@ export function WordReveal3D({
 }
 
 /**
- * Reliable, GPU-accelerated 3D Scroll Popup Reveal block.
- * Elements rise from below at smaller scale with subtle 3D rotation and settle smoothly.
+ * Stable, GPU-composited scroll-triggered 3D emergence block.
+ * Settles smoothly once entered—never flickers or gets stuck invisible.
  */
 export function Reveal3D({
   children,
   className,
   delay = 0,
-  rotateX = 14,
-  rotateY = 0,
-  scale = 0.9,
-  y = 44,
+  scale = 0.96,
+  y = 22,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -130,27 +110,14 @@ export function Reveal3D({
 }) {
   return (
     <motion.div
-      initial={{
-        opacity: 0,
-        y,
-        scale,
-        rotateX,
-        rotateY,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        rotateX: 0,
-        rotateY: 0,
-      }}
+      initial={{ opacity: 0, y, scale }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.82,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
+        duration: 0.58,
+        delay: Math.min(delay, 0.2),
+        ease: [0.22, 1, 0.36, 1],
       }}
-      style={{ transformPerspective: 1300, transformOrigin: "center bottom" }}
       className={cn("transform-gpu", className)}
     >
       {children}
@@ -159,15 +126,14 @@ export function Reveal3D({
 }
 
 /**
- * Continuous scroll-linked 3D depth frame (NO pin spacers, zero black-screen bugs).
- * Smoothly zooms, rotates, and elevates content toward the viewer as it moves across viewport.
+ * Stable 3D elevation frame replacing heavy continuous scroll-scrubbed rotateX springs.
+ * Delivers refined physical depth without scroll stutter or layout recalculations.
  */
 export function ScrollTiltFrame({
   children,
   className,
-  rotateFrom = 9,
-  scaleFrom = 0.92,
-  yFrom = 28,
+  scaleFrom = 0.96,
+  yFrom = 24,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -175,47 +141,27 @@ export function ScrollTiltFrame({
   scaleFrom?: number;
   yFrom?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "center center"],
-  });
-
-  const smooth = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.4,
-  });
-
-  const rotateX = useTransform(smooth, [0, 1], [rotateFrom, 0]);
-  const scale = useTransform(smooth, [0, 1], [scaleFrom, 1]);
-  const y = useTransform(smooth, [0, 1], [yFrom, 0]);
-
   return (
-    <div ref={ref} style={{ perspective: 1350 }} className={cn(className)}>
-      <motion.div
-        style={{
-          rotateX,
-          scale,
-          y,
-          transformStyle: "preserve-3d",
-          transformOrigin: "center top",
-        }}
-        className="h-full w-full will-change-transform"
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: yFrom, scale: scaleFrom, rotateX: 5 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+      style={{ transformPerspective: 1400 }}
+      className={cn("transform-gpu", className)}
+    >
+      {children}
+    </motion.div>
   );
 }
 
 /**
- * Scroll-linked vertical floating layer for depth numbers / decorative elements.
+ * Lightweight subtle vertical float wrapper.
  */
 export function DepthParallax({
   children,
   className,
-  offsetY = 30,
+  offsetY = 12,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -232,14 +178,14 @@ export function DepthParallax({
   const y = useTransform(scrollYProgress, [0, 1], [offsetY, -offsetY]);
 
   return (
-    <motion.div ref={ref} style={{ y }} className={cn("will-change-transform", className)}>
+    <motion.div ref={ref} style={{ y }} className={cn(className)}>
       {children}
     </motion.div>
   );
 }
 
 /**
- * Shared 3D Pop-Out Glass Modal Panel with spring unfolding rotation, ambient shadow, and Esc close.
+ * Crisp damped spring 3D popup modal with Esc close and zero bounce wobble.
  */
 export function Popup3DPanel({
   open,
@@ -268,36 +214,16 @@ export function Popup3DPanel({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.22 }}
+          transition={{ duration: 0.2 }}
           onClick={onClose}
           style={{ perspective: 1400 }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-2xl"
         >
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.86,
-              rotateX: 16,
-              y: 40,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              rotateX: 0,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              scale: 0.92,
-              rotateX: -10,
-              y: 20,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 230,
-              damping: 25,
-              mass: 0.85,
-            }}
+            initial={{ opacity: 0, scale: 0.94, y: 20, rotateX: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ type: "spring", stiffness: 320, damping: 32, mass: 0.8 }}
             onClick={(e) => e.stopPropagation()}
             className={cn(
               "titanium-panel relative max-h-[90vh] w-full overflow-y-auto rounded-[32px] shadow-[0_60px_140px_-24px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.22)]",

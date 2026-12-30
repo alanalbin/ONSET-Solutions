@@ -212,7 +212,7 @@ export function ServiceStage3D({ kind }: { kind: ServiceSculptureKind }) {
   return (
     <div className="h-full w-full select-none" aria-hidden="true">
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0.25, 5.6], fov: 38 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
@@ -236,7 +236,7 @@ export function ServiceStage3D({ kind }: { kind: ServiceSculptureKind }) {
 
         <ActiveArtifact key={kind} kind={kind} />
 
-        <ContactShadows position={[0, -2.05, 0]} opacity={0.45} scale={8} blur={2.4} far={5} />
+        <ContactShadows position={[0, -2.05, 0]} frames={1} opacity={0.45} scale={8} blur={2.4} far={5} />
       </Canvas>
     </div>
   );
