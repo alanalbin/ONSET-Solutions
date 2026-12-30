@@ -44,12 +44,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     instagram: "https://instagram.com",
     x: "https://x.com",
   },
-  stats: [
-    { id: "stat-projects", value: 140, suffix: "+", label: "Digital Solutions Delivered" },
-    { id: "stat-industries", value: 12, suffix: "+", label: "Industries Transformed" },
-    { id: "stat-retention", value: 98, suffix: "%", label: "Client Satisfaction Rate" },
-    { id: "stat-uptime", value: 99.9, suffix: "%", label: "Platform Uptime SLA" },
-  ],
+  stats: [],
   processSteps: [
     {
       number: "01",

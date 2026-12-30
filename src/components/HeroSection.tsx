@@ -125,21 +125,23 @@ export function HeroSection({ content }: { content: SiteContent }) {
           </ScrollTiltFrame>
         </div>
 
-        {/* Precision Titanium Metric Strip */}
-        <Reveal3D y={48} scale={0.86} rotateX={14} className="mt-16 sm:mt-20">
-          <div className="mx-auto grid max-w-5xl grid-cols-2 divide-y divide-black/[0.08] border-y border-black/[0.08] lg:grid-cols-4 lg:divide-x lg:divide-y-0 dark:divide-white/[0.09] dark:border-white/[0.09]">
-            {content.stats.map((stat) => (
-              <div key={stat.id} className="px-6 py-8 text-center">
-                <p className="titanium-text text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
-                  <AnimatedCounter stat={stat} />
-                </p>
-                <p className="mt-2 text-xs font-medium tracking-wide text-[#6e6e73] dark:text-[#86868b]">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal3D>
+        {/* Precision Titanium Metric Strip (renders only when real stats are configured) */}
+        {content.stats.length > 0 && (
+          <Reveal3D y={48} scale={0.86} rotateX={14} className="mt-16 sm:mt-20">
+            <div className="mx-auto grid max-w-5xl grid-cols-2 divide-y divide-black/[0.08] border-y border-black/[0.08] lg:grid-cols-4 lg:divide-x lg:divide-y-0 dark:divide-white/[0.09] dark:border-white/[0.09]">
+              {content.stats.map((stat) => (
+                <div key={stat.id} className="px-6 py-8 text-center">
+                  <p className="titanium-text text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
+                    <AnimatedCounter stat={stat} />
+                  </p>
+                  <p className="mt-2 text-xs font-medium tracking-wide text-[#6e6e73] dark:text-[#86868b]">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal3D>
+        )}
       </div>
     </section>
   );
