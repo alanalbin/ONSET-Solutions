@@ -43,6 +43,16 @@ export async function POST(request: Request) {
       );
     }
 
+    if (process.env.VERCEL) {
+      return NextResponse.json(
+        {
+          error:
+            "File uploads to local disk aren't persistent on Vercel serverless. Paste a hosted image URL or connect Supabase Storage (see supabase/schema.sql).",
+        },
+        { status: 501 }
+      );
+    }
+
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(uploadDir, { recursive: true });
 

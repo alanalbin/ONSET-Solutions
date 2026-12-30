@@ -23,10 +23,13 @@ import {
 import { hashPassword } from "@/lib/auth";
 import { slugify } from "@/lib/utils";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "onset-data")
+  : path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "onset-db.json");
 
 let writeQueue: Promise<void> = Promise.resolve();
+let memoryCache: DatabaseSchema | null = null;
 
 function buildInitialSeed(): DatabaseSchema {
   const adminEmail = (process.env.ADMIN_EMAIL || "admin@onsetsolutions.in").toLowerCase();
@@ -53,16 +56,22 @@ function buildInitialSeed(): DatabaseSchema {
 }
 
 async function ensureDbFile(): Promise<DatabaseSchema> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
   try {
     const raw = await fs.readFile(DB_FILE, "utf8");
     const parsed = JSON.parse(raw) as DatabaseSchema;
+    memoryCache = parsed;
     return parsed;
   } catch {
-    const seed = buildInitialSeed();
-    const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
-    await fs.writeFile(tmpFile, JSON.stringify(seed, null, 2), "utf8");
-    await fs.rename(tmpFile, DB_FILE);
+    const seed = memoryCache ?? buildInitialSeed();
+    memoryCache = seed;
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      const tmpFile = `${DB_FILE}.${process.pid}.tmp`;
+      await fs.writeFile(tmpFile, JSON.stringify(seed, null, 2), "utf8");
+      await fs.rename(tmpFile, DB_FILE);
+    } catch {
+      // Read-only filesystem fallback: continue cleanly in memory
+    }
     return seed;
   }
 }
@@ -76,9 +85,15 @@ async function mutateDb<T>(mutator: (db: DatabaseSchema) => T | Promise<T>): Pro
   const run = writeQueue.then(async () => {
     const db = await ensureDbFile();
     result = await mutator(db);
-    const tmpFile = `${DB_FILE}.${process.pid}.${Date.now()}.tmp`;
-    await fs.writeFile(tmpFile, JSON.stringify(db, null, 2), "utf8");
-    await fs.rename(tmpFile, DB_FILE);
+    memoryCache = db;
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      const tmpFile = `${DB_FILE}.${process.pid}.${Date.now()}.tmp`;
+      await fs.writeFile(tmpFile, JSON.stringify(db, null, 2), "utf8");
+      await fs.rename(tmpFile, DB_FILE);
+    } catch {
+      // Read-only filesystem fallback: keep updated state in memory
+    }
   });
   writeQueue = run.catch(() => {});
   await run;
