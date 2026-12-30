@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="70%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#0a162c" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#040813" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="22%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#040813" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060c1a"/>
+      <stop offset="100%" stop-color="#0a1324"/>
+    </linearGradient>
+    <linearGradient id="standGrad" x1="640" y1="538" x2="640" y2="625" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="heroCard" x1="255" y1="125" x2="1025" y2="495" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081229"/>
+      <stop offset="100%" stop-color="#0f1f3d"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="1280" height="720" fill="url(#surface)"/>
+  <rect width="1280" height="720" fill="url(#bgGlow)"/>
+  <rect width="1280" height="720" fill="url(#emeraldGlow)"/>
+
+  <!-- Dark matte slate desk surface -->
+  <polygon points="0,585 1280,585 1280,720 0,720" fill="#070d19"/>
+  <line x1="0" y1="585" x2="1280" y2="585" stroke="#1e293b" stroke-width="1"/>
+  <ellipse cx="640" cy="618" rx="340" ry="20" fill="#020617" opacity="0.85"/>
+
+  <!-- Monitor Stand -->
+  <rect x="598" y="534" width="84" height="76" rx="4" fill="url(#standGrad)"/>
+  <rect x="530" y="604" width="220" height="14" rx="7" fill="#1e293b"/>
+  <rect x="534" y="606" width="212" height="3" rx="1.5" fill="#475569" opacity="0.6"/>
+
+  <!-- Frameless Monitor Bezel -->
+  <rect x="236" y="76" width="808" height="466" rx="22" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="242" y="82" width="796" height="454" rx="17" fill="#020617"/>
+  <!-- Screen reflection -->
+  <rect x="252" y="92" width="776" height="434" rx="11" fill="url(#heroCard)"/>
+
+  <!-- Top Navbar inside monitor -->
+  <rect x="252" y="92" width="776" height="52" rx="11" fill="#0b152a"/>
+  <circle cx="290" cy="118" r="10" fill="url(#btnGrad)"/>
+  <text x="309" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#f8fafc" letter-spacing="1.4">VERIDIAN</text>
+  <text x="530" y="122" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Solutions</text>
+  <text x="615" y="122" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Infrastructure</text>
+  <text x="720" y="122" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Investors</text>
+  <text x="802" y="122" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Insights</text>
+  <rect x="898" y="105" width="96" height="26" rx="13" fill="url(#btnGrad)"/>
+  <text x="946" y="122" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">Contact Us</text>
+  <line x1="252" y1="144" x2="1028" y2="144" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Hero Section inside monitor -->
+  <rect x="292" y="182" width="136" height="22" rx="11" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.4"/>
+  <circle cx="306" cy="193" r="3.5" fill="#10b981"/>
+  <text x="317" y="197" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#34d399">GLOBAL ENTERPRISE</text>
+
+  <text x="292" y="246" font-family="system-ui, -apple-system, sans-serif" font-size="33" font-weight="700" fill="#ffffff">Engineering Tomorrow's</text>
+  <text x="292" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="33" font-weight="700" fill="#38bdf8">Connected Infrastructure</text>
+
+  <text x="292" y="318" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">Scalable digital ecosystems, real-time analytics, and resilient cloud</text>
+  <text x="292" y="336" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8">operations engineered for modern enterprise leadership.</text>
+
+  <rect x="292" y="362" width="138" height="36" rx="18" fill="url(#btnGrad)"/>
+  <text x="361" y="384" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">Explore Platform</text>
+  <rect x="444" y="362" width="122" height="36" rx="18" fill="#0f172a" stroke="#334155"/>
+  <text x="505" y="384" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">Investor Deck</text>
+
+  <!-- Right-side telemetry panel inside monitor -->
+  <rect x="692" y="176" width="298" height="230" rx="16" fill="#0b152a" stroke="#1e293b"/>
+  <text x="716" y="206" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#cbd5e1">Global Project Index</text>
+  <text x="966" y="206" text-anchor="end" font-family="monospace" font-size="10.5" font-weight="600" fill="#10b981">+28.4% YoY</text>
+
+  <text x="716" y="242" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#f8fafc">$4.8B</text>
+  <text x="795" y="240" font-family="system-ui, sans-serif" font-size="10" fill="#64748b">Assets Under Delivery</text>
+
+  <!-- Area chart -->
+  <path d="M716 338 L754 316 L792 324 L832 292 L872 301 L912 268 L964 252 L964 362 L716 362 Z" fill="url(#chartFill)"/>
+  <path d="M716 338 L754 316 L792 324 L832 292 L872 301 L912 268 L964 252" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="964" cy="252" r="4.5" fill="#10b981" stroke="#0b152a" stroke-width="2"/>
+
+  <!-- Mini metrics strip inside panel -->
+  <line x1="716" y1="366" x2="964" y2="366" stroke="#1e293b" stroke-width="1"/>
+  <text x="716" y="388" font-family="monospace" font-size="10" fill="#64748b">REGIONS: <tspan fill="#e2e8f0">14</tspan></text>
+  <text x="842" y="388" font-family="monospace" font-size="10" fill="#64748b">UPTIME: <tspan fill="#34d399">99.98%</tspan></text>
+
+  <!-- Bottom KPI cards inside monitor -->
+  <rect x="292" y="434" width="218" height="68" rx="12" fill="#0d1a33" stroke="#1e293b"/>
+  <text x="314" y="460" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">Qualified Enquiries</text>
+  <text x="314" y="486" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">2.7x <tspan font-size="11" fill="#34d399">Growth</tspan></text>
+
+  <rect x="530" y="434" width="218" height="68" rx="12" fill="#0d1a33" stroke="#1e293b"/>
+  <text x="552" y="460" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">Global Deployments</text>
+  <text x="552" y="486" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">86+ <tspan font-size="11" fill="#38bdf8">Active</tspan></text>
+
+  <rect x="768" y="434" width="222" height="68" rx="12" fill="#0d1a33" stroke="#1e293b"/>
+  <text x="790" y="460" font-family="system-ui, sans-serif" font-size="10" fill="#94a3b8">Avg. Response Speed</text>
+  <text x="790" y="486" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">0.4s <tspan font-size="11" fill="#34d399">Edge CDN</tspan></text>
+</svg>

@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light Titanium (secondary toggle mode) */
+:root {
+  --bg-canvas: #f5f5f7;
+  --bg-band: #ececef;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-strong: rgba(255, 255, 255, 0.94);
+  --bg-card-inner: rgba(242, 242, 247, 0.75);
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-specular: rgba(255, 255, 255, 0.95);
+  --border-hover: rgba(0, 0, 0, 0.22);
+  --text-primary: #1d1d1f;
+  --text-secondary: #515154;
+  --text-muted: #86868b;
+  --btn-solid-bg: #1d1d1f;
+  --btn-solid-fg: #f5f5f7;
+  --shadow-deep: 0 24px 60px -24px rgba(0, 0, 0, 0.14), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --shadow-hover: 0 34px 76px -24px rgba(0, 0, 0, 0.2), 0 1px 0 rgba(255, 255, 255, 1) inset;
+  --spotlight-color: rgba(0, 0, 0, 0.045);
+}
+
+/* Dark Titanium / OBSIDIAN TECH (DEFAULT) */
+.dark {
+  --bg-canvas: #030304;
+  --bg-band: #09090c;
+  --bg-surface: linear-gradient(180deg, rgba(24, 24, 29, 0.8) 0%, rgba(10, 10, 13, 0.9) 100%);
+  --bg-surface-strong: rgba(18, 18, 22, 0.96);
+  --bg-card-inner: rgba(255, 255, 255, 0.032);
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-specular: rgba(255, 255, 255, 0.24);
+  --border-hover: rgba(255, 255, 255, 0.3);
+  --text-primary: #f7f7fa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --btn-solid-bg: #f7f7fa;
+  --btn-solid-fg: #050507;
+  --shadow-deep: 0 32px 80px -28px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-hover: 0 46px 100px -22px rgba(0, 0, 0, 0.98), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --spotlight-color: rgba(255, 255, 255, 0.085);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-display: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+}
+
+/* Smooth Lenis scroll utility classes */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Soft overhead studio ambient light (zero neon, pure metallic luminance) */
+.dark body {
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% -10%, rgba(255, 255, 255, 0.09), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 85% 35%, rgba(200, 200, 212, 0.045), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 15% 75%, rgba(180, 180, 195, 0.035), transparent 70%);
+}
+
+/* Seamless tonal surface bands (like Apple Pro product sections) */
+.band-obsidian {
+  background-color: #f5f5f7;
+}
+.dark .band-obsidian {
+  background-color: #030304;
+}
+
+.band-graphite {
+  background: linear-gradient(180deg, #ececef 0%, #f1f1f4 50%, #ececef 100%);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.dark .band-graphite {
+  background: linear-gradient(180deg, #050507 0%, #0d0d11 50%, #050507 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+/* CNC-machined Titanium glass panel */
+.titanium-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-deep);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+.titanium-panel-hover {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.titanium-panel-hover:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Brushed titanium metallic headline gradient */
+.titanium-text {
+  background: linear-gradient(180deg, #1d1d1f 0%, #424245 55%, #6e6e73 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .titanium-text {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e2e7 46%, #8e8e96 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Brushed silver accent gradient for subtle labels/icons */
+.titanium-silver {
+  background: linear-gradient(135deg, #2c2c2e 0%, #6e6e73 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .titanium-silver {
+  background: linear-gradient(135deg, #f5f5f7 0%, #b8b8c0 52%, #71717a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle diagonal anodized reflection line */
+.titanium-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.06) 45%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.04) 55%,
+    transparent 78%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.titanium-sheen:hover::before {
+  opacity: 1;
+}
+
+/* Primary Anodized Solid Pill Button */
+.btn-titanium {
+  background: linear-gradient(180deg, #2c2c2e 0%, #1d1d1f 100%);
+  color: #f5f5f7;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-titanium:hover {
+  opacity: 0.92;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.dark .btn-titanium {
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9df 100%);
+  color: #09090b;
+  box-shadow: 0 12px 32px -12px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .btn-titanium:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #e5e5ea 100%);
+  box-shadow: 0 16px 40px -10px rgba(255, 255, 255, 0.26);
+}
+
+/* Secondary Translucent Graphite Pill Button */
+.btn-graphite {
+  background: rgba(0, 0, 0, 0.04);
+  color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-graphite:hover {
+  background: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.28);
+}
+
+.dark .btn-graphite {
+  background: rgba(255, 255, 255, 0.055);
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dark .btn-graphite:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Subtle machined grid texture */
+.bg-titanium-grid {
+  background-image:
+    linear-gradient(to right, rgba(120, 120, 128, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(120, 120, 128, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* 3D Perspective & Depth utilities */
+.perspective-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.dark .bg-titanium-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Brushed metal top surface for dark hardware mockups */
+.dark-map-filter {
+  filter: grayscale(100%) invert(92%) contrast(92%) brightness(92%);
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(209, 209, 214, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
