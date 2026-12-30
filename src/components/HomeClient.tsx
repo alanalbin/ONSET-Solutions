@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -13,6 +14,11 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import type { PublicSitePayload } from "@/types";
 
+const ObsidianWorld3D = dynamic(
+  () => import("@/components/ObsidianWorld3D").then((m) => m.ObsidianWorld3D),
+  { ssr: false }
+);
+
 export function HomeClient({ initialData }: { initialData: PublicSitePayload }) {
   const { content, services, industries, projects } = initialData;
   const [prefillIndustry, setPrefillIndustry] = useState<string | undefined>();
@@ -20,8 +26,11 @@ export function HomeClient({ initialData }: { initialData: PublicSitePayload }) 
 
   return (
     <SmoothScrollProvider>
-    <div className="relative min-h-screen">
-      <Navbar brandName={content.brandName} primaryLabel={content.secondaryCtaLabel} />
+      <div className="relative min-h-screen">
+        {/* Unified full-screen 3D Obsidian architectural world (camera journeys across all sections) */}
+        <ObsidianWorld3D />
+        <div className="relative z-10">
+          <Navbar brandName={content.brandName} primaryLabel={content.secondaryCtaLabel} />
       <main>
         <HeroSection content={content} />
         <ServicesSection
@@ -58,7 +67,8 @@ export function HomeClient({ initialData }: { initialData: PublicSitePayload }) 
         phone={content.whatsappNumber}
         message={content.whatsappDefaultMessage}
       />
-    </div>
+        </div>
+      </div>
     </SmoothScrollProvider>
   );
 }

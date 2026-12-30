@@ -126,14 +126,16 @@ export function Reveal3D({
 }
 
 /**
- * Stable 3D elevation frame replacing heavy continuous scroll-scrubbed rotateX springs.
- * Delivers refined physical depth without scroll stutter or layout recalculations.
+ * True continuous scroll-progress-driven 3D Popup Frame.
+ * Starts softly visible behind the visual plane, scales up, moves forward,
+ * straightens from 3D tilt, and settles—zero pin spacers, zero blank screens!
  */
 export function ScrollTiltFrame({
   children,
   className,
-  scaleFrom = 0.96,
-  yFrom = 24,
+  rotateFrom = 11,
+  scaleFrom = 0.9,
+  yFrom = 38,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -141,17 +143,32 @@ export function ScrollTiltFrame({
   scaleFrom?: number;
   yFrom?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const rotateX = useTransform(scrollYProgress, [0, 0.42, 1], [rotateFrom, 0, -2]);
+  const scale = useTransform(scrollYProgress, [0, 0.42, 1], [scaleFrom, 1, 0.985]);
+  const y = useTransform(scrollYProgress, [0, 0.42, 1], [yFrom, 0, -10]);
+  const opacity = useTransform(scrollYProgress, [0, 0.24, 1], [0.42, 1, 0.96]);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: yFrom, scale: scaleFrom, rotateX: 5 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-      viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-      style={{ transformPerspective: 1400 }}
-      className={cn("transform-gpu", className)}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} style={{ perspective: 1400 }} className={cn(className)}>
+      <motion.div
+        style={{
+          rotateX,
+          scale,
+          y,
+          opacity,
+          transformOrigin: "center bottom",
+        }}
+        className="h-full w-full will-change-transform"
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
