@@ -131,7 +131,7 @@ export function ContactSection({
 
         <div className="mt-14 grid gap-6 lg:grid-cols-12">
           {/* Expanding 3D Enquiry Panel */}
-          <ScrollTiltFrame rotateFrom={10} scaleFrom={0.93} yFrom={30} className="lg:col-span-7">
+          <ScrollTiltFrame rotateFrom={15} scaleFrom={0.8} yFrom={56} className="lg:col-span-7">
             <div className="titanium-panel rounded-[32px] p-6 sm:p-10">
               {submittedRef ? (
                 <motion.div

@@ -190,9 +190,9 @@ export function ServicesSection({
               return (
                 <ScrollTiltFrame
                   key={exp.id}
-                  rotateFrom={10}
-                  scaleFrom={0.93}
-                  yFrom={34}
+                  rotateFrom={16}
+                  scaleFrom={0.78}
+                  yFrom={64}
                 >
                 <div
                   ref={(el) => {

@@ -118,15 +118,15 @@ export function HeroSection({ content }: { content: SiteContent }) {
           </motion.div>
         </div>
 
-        {/* Stable 3D Ecosystem Hardware Stage */}
+        {/* Scroll-scrubbed 3D Ecosystem Hardware Stage */}
         <div className="mt-20 sm:mt-24">
-          <ScrollTiltFrame scaleFrom={0.96} yFrom={28}>
+          <ScrollTiltFrame rotateFrom={16} scaleFrom={0.8} yFrom={56}>
             <EcosystemVisual />
           </ScrollTiltFrame>
         </div>
 
         {/* Precision Titanium Metric Strip */}
-        <Reveal3D y={20} scale={0.98} className="mt-16 sm:mt-20">
+        <Reveal3D y={48} scale={0.86} rotateX={14} className="mt-16 sm:mt-20">
           <div className="mx-auto grid max-w-5xl grid-cols-2 divide-y divide-black/[0.08] border-y border-black/[0.08] lg:grid-cols-4 lg:divide-x lg:divide-y-0 dark:divide-white/[0.09] dark:border-white/[0.09]">
             {content.stats.map((stat) => (
               <div key={stat.id} className="px-6 py-8 text-center">

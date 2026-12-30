@@ -1,19 +1,40 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /**
- * Uses native hardware-accelerated browser scrolling (rock-solid with trackpads,
- * touch devices, sticky headers, Framer Motion useScroll, and scrollable modals)
- * with smooth anchor navigation and reduced-motion respect.
+ * Clean Lenis smooth scroll synchronized with GSAP ScrollTrigger.
+ * Never alters layout overflow or pins tall containers; respects prefers-reduced-motion.
  */
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
 
-    const onClick = (e: MouseEvent) => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.3,
+      prevent: (node) => Boolean(node.closest("[data-lenis-prevent]")),
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const rafTick = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(rafTick);
+    gsap.ticker.lagSmoothing(0);
+
+    const onAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest(
         'a[href^="#"]'
       ) as HTMLAnchorElement | null;
@@ -23,13 +44,20 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       const el = document.querySelector(hash);
       if (el) {
         e.preventDefault();
-        const top = (el as HTMLElement).getBoundingClientRect().top + window.scrollY - 84;
-        window.scrollTo({ top: Math.max(0, top), behavior: prefersReduced ? "auto" : "smooth" });
+        lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.05 });
       }
     };
+    document.addEventListener("click", onAnchorClick);
 
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    // Ensure ScrollTrigger measurements stay fresh after fonts/images settle
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      document.removeEventListener("click", onAnchorClick);
+      gsap.ticker.remove(rafTick);
+      lenis.destroy();
+    };
   }, []);
 
   return <>{children}</>;

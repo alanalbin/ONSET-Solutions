@@ -107,7 +107,7 @@ export function ProjectsSection({
         </div>
 
         {/* Smooth Horizontal 3D Project Showcase with ScrollTiltFrame popup */}
-        <ScrollTiltFrame rotateFrom={8} scaleFrom={0.94} yFrom={28} className="mt-12">
+        <ScrollTiltFrame rotateFrom={12} scaleFrom={0.82} yFrom={48} className="mt-12">
         <div
           ref={scrollerRef}
           className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -115,10 +115,11 @@ export function ProjectsSection({
           {filtered.map((project, idx) => (
             <Reveal3D
               key={project.id}
-              delay={(idx % 3) * 0.05}
-              rotateX={10}
-              scale={0.94}
-              y={26}
+              rotateX={15}
+              rotateY={idx % 2 === 0 ? 5 : -5}
+              scale={0.76}
+              y={64}
+              z={-120}
               className="w-[86vw] shrink-0 snap-start sm:w-[440px] lg:w-[460px]"
             >
               <TiltCard
