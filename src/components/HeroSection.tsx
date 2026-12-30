@@ -1,12 +1,18 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EcosystemVisual } from "@/components/EcosystemVisual";
 import { Magnetic } from "@/components/TitaniumPrimitives";
 import { Reveal3D, ScrollTiltFrame, WordReveal3D } from "@/components/Scroll3D";
 import type { SiteContent, StatCounter } from "@/types";
+
+const ObsidianHeroR3F = dynamic(
+  () => import("@/components/ObsidianHeroR3F").then((m) => m.ObsidianHeroR3F),
+  { ssr: false }
+);
 
 function AnimatedCounter({ stat }: { stat: StatCounter }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -43,9 +49,18 @@ function AnimatedCounter({ stat }: { stat: StatCounter }) {
 
 export function HeroSection({ content }: { content: SiteContent }) {
   return (
-    <section className="relative overflow-x-clip pt-36 pb-20 sm:pt-44 sm:pb-28">
-      {/* Subtle radial contrast veil keeping oversized editorial typography crisp over the live 3D world */}
-      <div className="pointer-events-none absolute inset-x-0 top-24 h-[520px] bg-[radial-gradient(ellipse_50%_50%_at_50%_45%,rgba(245,245,247,0.58)_0%,transparent_76%)] dark:bg-[radial-gradient(ellipse_50%_50%_at_50%_45%,rgba(3,3,4,0.55)_0%,transparent_76%)]" />
+    <section className="band-obsidian relative overflow-x-clip pt-36 pb-20 sm:pt-44 sm:pb-28">
+      {/* Subtle overhead ambient studio light */}
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[540px] w-[900px] -translate-x-1/2 rounded-full bg-white/[0.05] blur-[130px] dark:bg-white/[0.06]" />
+      <div className="bg-titanium-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_65%_55%_at_50%_18%,black,transparent_80%)]" />
+
+      {/* Full-bleed edge-to-edge 3D canvas (zero box clipping) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[105vh] max-h-[1100px] min-h-[680px] opacity-38 [mask-image:linear-gradient(to_bottom,black_55%,transparent_96%)] dark:opacity-55">
+        <ObsidianHeroR3F className="h-full w-full" />
+      </div>
+
+      {/* Subtle radial scrim behind center headline for crisp contrast */}
+      <div className="pointer-events-none absolute inset-x-0 top-24 h-[520px] bg-[radial-gradient(ellipse_48%_50%_at_50%_45%,rgba(245,245,247,0.72)_0%,transparent_76%)] dark:bg-[radial-gradient(ellipse_48%_50%_at_50%_45%,rgba(3,3,4,0.76)_0%,transparent_76%)]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl text-center">
@@ -53,13 +68,13 @@ export function HeroSection({ content }: { content: SiteContent }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/50 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#515154] backdrop-blur-md dark:border-white/15 dark:bg-black/45 dark:text-[#d1d1d6]"
+            className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.03] px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#515154] backdrop-blur-md dark:border-white/14 dark:bg-black/45 dark:text-[#d1d1d6]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#1d1d1f] dark:bg-[#f5f5f7]" />
             {content.heroBadge}
           </motion.div>
 
-          <h1 className="mt-7 text-[clamp(2.65rem,6.8vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.048em]">
+          <h1 className="mt-7 text-[clamp(2.65rem,6.8vw,5.65rem)] font-semibold leading-[0.98] tracking-[-0.048em]">
             <WordReveal3D
               text={content.heroHeadline}
               wordClassName="titanium-text"
@@ -72,7 +87,7 @@ export function HeroSection({ content }: { content: SiteContent }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#515154] sm:text-lg dark:text-[#c7c7cf]"
+            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#515154] sm:text-lg dark:text-[#b5b5bc]"
           >
             {content.heroSubheading}
           </motion.p>
@@ -103,22 +118,22 @@ export function HeroSection({ content }: { content: SiteContent }) {
           </motion.div>
         </div>
 
-        {/* Continuous scroll-driven 3D Ecosystem Hardware Stage */}
+        {/* Stable 3D Ecosystem Hardware Stage */}
         <div className="mt-20 sm:mt-24">
-          <ScrollTiltFrame rotateFrom={12} scaleFrom={0.9} yFrom={40}>
+          <ScrollTiltFrame scaleFrom={0.96} yFrom={28}>
             <EcosystemVisual />
           </ScrollTiltFrame>
         </div>
 
         {/* Precision Titanium Metric Strip */}
-        <Reveal3D y={20} scale={0.97} className="mt-16 sm:mt-20">
-          <div className="mx-auto grid max-w-5xl grid-cols-2 divide-y divide-black/[0.08] border-y border-black/[0.08] bg-white/30 backdrop-blur-md lg:grid-cols-4 lg:divide-x lg:divide-y-0 dark:divide-white/[0.1] dark:border-white/[0.1] dark:bg-black/30">
+        <Reveal3D y={20} scale={0.98} className="mt-16 sm:mt-20">
+          <div className="mx-auto grid max-w-5xl grid-cols-2 divide-y divide-black/[0.08] border-y border-black/[0.08] lg:grid-cols-4 lg:divide-x lg:divide-y-0 dark:divide-white/[0.09] dark:border-white/[0.09]">
             {content.stats.map((stat) => (
               <div key={stat.id} className="px-6 py-8 text-center">
                 <p className="titanium-text text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
                   <AnimatedCounter stat={stat} />
                 </p>
-                <p className="mt-2 text-xs font-medium tracking-wide text-[#6e6e73] dark:text-[#a1a1aa]">
+                <p className="mt-2 text-xs font-medium tracking-wide text-[#6e6e73] dark:text-[#86868b]">
                   {stat.label}
                 </p>
               </div>
