@@ -3,6 +3,7 @@ import path from "path";
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": ".jpg",
@@ -43,11 +44,27 @@ export async function POST(request: Request) {
       );
     }
 
+    const filename = `project-${Date.now()}-${crypto.randomUUID().slice(0, 6)}${ext}`;
+    const buffer = Buffer.from(await file.arrayBuffer());
+
+    // Production: upload to Supabase Storage bucket `project-images`
+    const sb = getSupabaseAdmin();
+    if (sb) {
+      const { error } = await sb.storage
+        .from("project-images")
+        .upload(filename, buffer, { contentType: file.type, upsert: false });
+      if (error) {
+        return NextResponse.json({ error: `Storage upload failed: ${error.message}` }, { status: 500 });
+      }
+      const { data: pub } = sb.storage.from("project-images").getPublicUrl(filename);
+      return NextResponse.json({ ok: true, url: pub.publicUrl, filename });
+    }
+
     if (process.env.VERCEL) {
       return NextResponse.json(
         {
           error:
-            "File uploads to local disk aren't persistent on Vercel serverless. Paste a hosted image URL or connect Supabase Storage (see supabase/schema.sql).",
+            "Set SUPABASE_SERVICE_ROLE_KEY in Vercel to enable persistent uploads to the project-images bucket.",
         },
         { status: 501 }
       );
@@ -55,11 +72,7 @@ export async function POST(request: Request) {
 
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     await fs.mkdir(uploadDir, { recursive: true });
-
-    const filename = `project-${Date.now()}-${crypto.randomUUID().slice(0, 6)}${ext}`;
-    const targetPath = path.join(uploadDir, filename);
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await fs.writeFile(targetPath, buffer);
+    await fs.writeFile(path.join(uploadDir, filename), buffer);
 
     return NextResponse.json({
       ok: true,
