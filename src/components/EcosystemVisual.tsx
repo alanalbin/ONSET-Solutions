@@ -89,15 +89,15 @@ export function EcosystemVisual() {
 
   return (
     <TiltCard
-      maxTilt={2.8}
-      className="titanium-sheen mx-auto w-full max-w-5xl rounded-[32px] p-5 sm:p-7"
+      maxTilt={2.4}
+      className="titanium-sheen mx-auto w-full max-w-5xl rounded-[24px] p-4 sm:rounded-[32px] sm:p-7"
     >
       {/* Subtle top hardware window bar */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] pb-4 dark:border-white/[0.08]">
-        <div className="flex items-center gap-3">
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-black/[0.06] pb-3.5 sm:gap-3 sm:pb-4 dark:border-white/[0.08]">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <BrandMark className="h-7 w-7" />
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-sm font-semibold tracking-[-0.015em] text-[#1d1d1f] dark:text-[#f5f5f7]">
+          <div className="flex min-w-0 items-baseline gap-2.5">
+            <span className="truncate text-[13px] font-semibold tracking-[-0.015em] text-[#1d1d1f] sm:text-sm dark:text-[#f5f5f7]">
               OnSet Core Architecture
             </span>
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#86868b] sm:inline">
@@ -106,16 +106,16 @@ export function EcosystemVisual() {
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#515154] dark:border-white/12 dark:bg-white/[0.04] dark:text-[#a1a1a6]">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-[#515154] sm:px-3 sm:text-[10px] sm:tracking-[0.16em] dark:border-white/12 dark:bg-white/[0.04] dark:text-[#a1a1a6]">
           <CircleDot className="h-3 w-3 text-[#1d1d1f] dark:text-white" />
           System Active
         </span>
       </div>
 
       {/* Layered 3D hardware stage grid */}
-      <div className="relative z-20 mt-6 grid gap-5 lg:grid-cols-12">
+      <div className="relative z-20 mt-5 grid min-w-0 gap-4 sm:mt-6 sm:gap-5 lg:grid-cols-12">
         {/* Left column: interactive module selector rail */}
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
+        <div className="grid min-w-0 grid-cols-1 gap-1.5 min-[400px]:grid-cols-2 sm:grid-cols-3 sm:gap-2 lg:col-span-5 lg:grid-cols-1">
           {MODULES.map((mod) => {
             const Icon = mod.icon;
             const isSelected = mod.id === activeId;
@@ -149,7 +149,7 @@ export function EcosystemVisual() {
         </div>
 
         {/* Right column: recessed metallic viewport displaying active connected module */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-black/[0.07] bg-black/[0.025] p-6 sm:p-8 lg:col-span-7 dark:border-white/[0.09] dark:bg-gradient-to-b dark:from-[#16161a] dark:to-[#0a0a0c]">
+        <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[20px] border border-black/[0.07] bg-black/[0.025] p-5 sm:rounded-[24px] sm:p-8 lg:col-span-7 dark:border-white/[0.09] dark:bg-gradient-to-b dark:from-[#16161a] dark:to-[#0a0a0c]">
           {/* Subtle architectural crosshair grid */}
           <div className="bg-titanium-grid pointer-events-none absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
           {/* Soft overhead metallic rim reflection */}

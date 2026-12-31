@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Float, Lightformer, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -184,10 +184,12 @@ function StackedChassis() {
 function ActiveArtifact({ kind }: { kind: ServiceSculptureKind }) {
   const wrapper = useRef<THREE.Group>(null);
   const currentScale = useRef(0.6);
+  const { size } = useThree();
+  const targetScale = size.width < 360 ? 0.78 : size.width < 520 ? 0.88 : 1;
 
   useFrame((_, rawDelta) => {
     const d = Math.min(rawDelta, 0.05);
-    currentScale.current = THREE.MathUtils.lerp(currentScale.current, 1, Math.min(1, d * 6));
+    currentScale.current = THREE.MathUtils.lerp(currentScale.current, targetScale, Math.min(1, d * 6));
     if (wrapper.current) {
       wrapper.current.scale.setScalar(currentScale.current);
     }
@@ -210,10 +212,11 @@ export function ServiceStage3D({ kind }: { kind: ServiceSculptureKind }) {
   if (!ok) return null;
 
   return (
-    <div className="h-full w-full select-none" aria-hidden="true">
+    <div className="h-full w-full select-none [touch-action:pan-y]" aria-hidden="true">
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0.25, 5.6], fov: 38 }}
+        camera={{ position: [0, 0.25, 5.8], fov: 38 }}
+        style={{ touchAction: "pan-y" }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -228,7 +231,7 @@ export function ServiceStage3D({ kind }: { kind: ServiceSculptureKind }) {
         <directionalLight position={[5, 7, 5]} intensity={2.4} color="#ffffff" />
         <directionalLight position={[-5, -3, -3]} intensity={1.3} color="#b4b4c0" />
 
-        <Environment resolution={256} frames={1}>
+        <Environment resolution={128} frames={1}>
           <Lightformer form="rect" intensity={3} position={[0, 6, 4]} rotation={[Math.PI / 3, 0, 0]} scale={[12, 4, 1]} color="#ffffff" />
           <Lightformer form="ring" intensity={2} position={[-6, 1, 0]} rotation={[0, Math.PI / 2, 0]} scale={7} color="#e5e5ea" />
           <Lightformer form="rect" intensity={1.8} position={[6, -1, 2]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 4, 1]} color="#a1a1aa" />

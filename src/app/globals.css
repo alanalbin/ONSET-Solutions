@@ -48,9 +48,16 @@
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   overflow-x: clip;
   background-color: var(--bg-canvas);
+  -webkit-text-size-adjust: 100%;
 }
 
 /* Smooth Lenis scroll utility classes */
@@ -69,6 +76,8 @@ html.lenis body {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 100%;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;

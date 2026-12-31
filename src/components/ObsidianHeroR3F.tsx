@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -11,6 +11,13 @@ function ObsidianSculpture({ scrollProgress }: { scrollProgress: React.MutableRe
   const midRingRef = useRef<THREE.Mesh>(null);
   const innerCrystalRef = useRef<THREE.Mesh>(null);
   const satellitesRef = useRef<THREE.Group>(null);
+  const { size } = useThree();
+
+  // Dynamically adapt sculpture scale for portrait phones so it NEVER clips left/right edges
+  const aspect = size.width / Math.max(1, size.height);
+  const responsiveBaseScale =
+    size.width < 480 ? 0.56 : size.width < 768 ? 0.68 : aspect < 1 ? 0.78 : 0.88;
+  const responsiveBaseY = size.width < 640 ? 0.85 : 0.55;
 
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
@@ -18,14 +25,17 @@ function ObsidianSculpture({ scrollProgress }: { scrollProgress: React.MutableRe
     const p = scrollProgress.current;
 
     if (rootRef.current) {
-      // Gentle mouse-parallax + restrained scroll zoom so ring NEVER clips canvas edges
-      const targetY = state.pointer.x * 0.28 + t * 0.06 + p * 0.72;
-      const targetX = -state.pointer.y * 0.18 + p * 0.22;
+      const targetY = state.pointer.x * 0.25 + t * 0.06 + p * 0.72;
+      const targetX = -state.pointer.y * 0.16 + p * 0.22;
       rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, targetY, 0.06);
       rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, targetX, 0.06);
-      rootRef.current.position.z = THREE.MathUtils.lerp(rootRef.current.position.z, Math.min(p, 1) * 0.65, 0.08);
-      rootRef.current.position.y = THREE.MathUtils.lerp(rootRef.current.position.y, 0.55 - Math.min(p, 1) * 0.35, 0.08);
-      const scale = 0.88 + Math.min(p, 1) * 0.08;
+      rootRef.current.position.z = THREE.MathUtils.lerp(rootRef.current.position.z, Math.min(p, 1) * 0.55, 0.08);
+      rootRef.current.position.y = THREE.MathUtils.lerp(
+        rootRef.current.position.y,
+        responsiveBaseY - Math.min(p, 1) * 0.35,
+        0.08
+      );
+      const scale = responsiveBaseScale + Math.min(p, 1) * 0.06;
       rootRef.current.scale.setScalar(THREE.MathUtils.lerp(rootRef.current.scale.x, scale, 0.08));
     }
 
@@ -37,21 +47,21 @@ function ObsidianSculpture({ scrollProgress }: { scrollProgress: React.MutableRe
       midRingRef.current.rotation.y += delta * 0.1;
     }
     if (innerCrystalRef.current) {
-      innerCrystalRef.current.rotation.y += delta * 0.26;
-      innerCrystalRef.current.rotation.z += delta * 0.12;
+      innerCrystalRef.current.rotation.y += delta * 0.24;
+      innerCrystalRef.current.rotation.z += delta * 0.11;
     }
     if (satellitesRef.current) {
-      satellitesRef.current.rotation.y -= delta * 0.22;
-      satellitesRef.current.rotation.x = Math.sin(t * 0.35) * 0.25;
+      satellitesRef.current.rotation.y -= delta * 0.2;
+      satellitesRef.current.rotation.x = Math.sin(t * 0.35) * 0.22;
     }
   });
 
   return (
-    <Float speed={1.6} rotationIntensity={0.18} floatIntensity={0.35}>
+    <Float speed={1.5} rotationIntensity={0.16} floatIntensity={0.3}>
       <group ref={rootRef}>
         {/* Outer brushed chrome ring */}
         <mesh ref={outerRingRef} rotation={[Math.PI * 0.36, Math.PI * 0.1, 0]}>
-          <torusGeometry args={[2.55, 0.055, 32, 128]} />
+          <torusGeometry args={[2.55, 0.055, 24, 96]} />
           <meshPhysicalMaterial
             color="#d9d9e0"
             metalness={0.98}
@@ -63,7 +73,7 @@ function ObsidianSculpture({ scrollProgress }: { scrollProgress: React.MutableRe
 
         {/* Secondary machined obsidian gyro ring */}
         <mesh ref={midRingRef} rotation={[-Math.PI * 0.28, 0.4, Math.PI * 0.18]}>
-          <torusGeometry args={[2.0, 0.09, 32, 112]} />
+          <torusGeometry args={[2.0, 0.09, 24, 84]} />
           <meshPhysicalMaterial
             color="#26262c"
             metalness={0.92}
@@ -75,7 +85,7 @@ function ObsidianSculpture({ scrollProgress }: { scrollProgress: React.MutableRe
 
         {/* Precision hairline chrome inner bezel */}
         <mesh rotation={[0.5, -0.7, 0.2]}>
-          <torusGeometry args={[1.48, 0.022, 24, 96]} />
+          <torusGeometry args={[1.48, 0.022, 18, 72]} />
           <meshStandardMaterial color="#f5f5f7" metalness={1} roughness={0.1} />
         </mesh>
 
@@ -146,11 +156,15 @@ export function ObsidianHeroR3F({ className = "" }: { className?: string }) {
   if (!supported) return null;
 
   return (
-    <div className={`pointer-events-none select-none ${className}`} aria-hidden="true">
+    <div
+      className={`pointer-events-none select-none [touch-action:pan-y] ${className}`}
+      aria-hidden="true"
+    >
       <Canvas
         dpr={[1, 1.5]}
         camera={{ position: [0, 0, 9.6], fov: 36 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        style={{ touchAction: "pan-y", pointerEvents: "none" }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.2;
@@ -165,8 +179,7 @@ export function ObsidianHeroR3F({ className = "" }: { className?: string }) {
         <directionalLight position={[-6, -4, -4]} intensity={1.4} color="#c4c4d0" />
         <pointLight position={[0, 4, 5]} intensity={12} color="#f5f5f7" />
 
-        {/* Procedural studio softboxes for crisp brushed-chrome reflections */}
-        <Environment resolution={256} frames={1}>
+        <Environment resolution={128} frames={1}>
           <Lightformer form="rect" intensity={2.8} position={[0, 6, 4]} rotation={[Math.PI / 3, 0, 0]} scale={[12, 4, 1]} color="#ffffff" />
           <Lightformer form="ring" intensity={2.0} position={[-6, 1, -2]} rotation={[0, Math.PI / 2, 0]} scale={8} color="#d4d4dc" />
           <Lightformer form="rect" intensity={1.8} position={[6, -2, 3]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 4, 1]} color="#a1a1aa" />

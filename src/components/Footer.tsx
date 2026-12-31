@@ -22,8 +22,8 @@ export function Footer({
   }, []);
 
   return (
-    <footer className="band-obsidian border-t border-black/[0.08] dark:border-white/[0.08]">
-      <Reveal3D rotateX={12} scale={0.86} y={48} z={-80} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="band-obsidian overflow-x-clip border-t border-black/[0.08] dark:border-white/[0.08]">
+      <Reveal3D rotateX={12} scale={0.86} y={48} z={-80} className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center" aria-label={content.brandName}>

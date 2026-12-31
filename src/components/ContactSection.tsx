@@ -98,17 +98,17 @@ export function ContactSection({
   };
 
   const inputCls =
-    "w-full rounded-xl border border-black/[0.1] bg-black/[0.025] px-4 py-3 text-sm text-[#1d1d1f] placeholder:text-[#86868b] outline-none transition-all focus:border-[#1d1d1f] focus:bg-white dark:border-white/[0.1] dark:bg-white/[0.035] dark:text-[#f5f5f7] dark:placeholder:text-[#6e6e73] dark:focus:border-white/40 dark:focus:bg-white/[0.06]";
+    "w-full min-w-0 rounded-xl border border-black/[0.1] bg-black/[0.025] px-4 py-3 text-[16px] text-[#1d1d1f] placeholder:text-[#86868b] outline-none transition-all focus:border-[#1d1d1f] focus:bg-white sm:text-sm dark:border-white/[0.1] dark:bg-white/[0.035] dark:text-[#f5f5f7] dark:placeholder:text-[#6e6e73] dark:focus:border-white/40 dark:focus:bg-white/[0.06]";
   const labelCls = "mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#6e6e73] dark:text-[#86868b]";
 
   return (
-    <section id="contact" className="band-graphite relative scroll-mt-20 py-24 sm:py-32">
+    <section id="contact" className="band-graphite relative scroll-mt-20 overflow-x-clip py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#86868b]">
             Initiate
           </p>
-          <h2 className="mt-4 text-[clamp(2.5rem,5.8vw,4.8rem)] font-semibold leading-[1.02] tracking-[-0.042em]">
+          <h2 className="mt-4 text-[clamp(2rem,5.8vw,4.8rem)] font-semibold leading-[1.06] tracking-[-0.038em] sm:leading-[1.02] sm:tracking-[-0.042em]">
             <WordReveal3D text={content.contactHeadline} align="left" wordClassName="titanium-text" />
           </h2>
           <Reveal3D delay={0.12} rotateX={8} y={20} scale={0.96}>
@@ -118,10 +118,10 @@ export function ContactSection({
           </Reveal3D>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-12">
+        <div className="mt-10 grid min-w-0 gap-5 sm:mt-14 sm:gap-6 lg:grid-cols-12">
           {/* Expanding 3D Enquiry Panel */}
-          <ScrollTiltFrame rotateFrom={15} scaleFrom={0.8} yFrom={56} className="lg:col-span-7">
-            <div className="titanium-panel rounded-[32px] p-6 sm:p-10">
+          <ScrollTiltFrame rotateFrom={15} scaleFrom={0.8} yFrom={56} className="min-w-0 lg:col-span-7">
+            <div className="titanium-panel rounded-[24px] p-5 sm:rounded-[32px] sm:p-10">
               {submittedRef ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.96 }}
@@ -320,8 +320,8 @@ export function ContactSection({
           </ScrollTiltFrame>
 
           {/* Direct Contact Only (Map & Address removed per request) */}
-          <Reveal3D delay={0.12} rotateX={10} z={-40} scale={0.97} className="flex flex-col gap-6 lg:col-span-5">
-            <div className="titanium-panel rounded-[32px] p-7 sm:p-8">
+          <Reveal3D delay={0.12} rotateX={10} z={-40} scale={0.97} className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:col-span-5">
+            <div className="titanium-panel rounded-[24px] p-5 sm:rounded-[32px] sm:p-8">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#86868b]">
                 Direct Channels
               </p>
@@ -367,7 +367,7 @@ export function ContactSection({
                       <p className="font-mono text-[10px] uppercase tracking-wider text-[#86868b]">
                         Email
                       </p>
-                      <p className="truncate text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
+                      <p className="break-all text-[13px] font-semibold text-[#1d1d1f] sm:truncate sm:text-sm dark:text-[#f5f5f7]">
                         {content.email}
                       </p>
                     </div>

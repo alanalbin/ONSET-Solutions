@@ -20,7 +20,7 @@ export function HomeClient({ initialData }: { initialData: PublicSitePayload }) 
 
   return (
     <SmoothScrollProvider>
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen overflow-x-clip">
       <Navbar brandName={content.brandName} primaryLabel={content.secondaryCtaLabel} />
       <main>
         <HeroSection content={content} />

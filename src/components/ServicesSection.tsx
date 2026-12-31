@@ -166,13 +166,13 @@ export function ServicesSection({
   const activeFlagship = flagships[activeIndex] ?? flagships[0];
 
   return (
-    <section id="services" className="band-graphite relative scroll-mt-20 py-24 sm:py-32">
+    <section id="services" className="band-graphite relative scroll-mt-20 overflow-x-clip py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#71717a]">
             Four Core Disciplines
           </p>
-          <h2 className="mt-4 text-[clamp(2.4rem,5.4vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.042em]">
+          <h2 className="mt-4 text-[clamp(1.95rem,5.4vw,4.5rem)] font-semibold leading-[1.06] tracking-[-0.038em] sm:leading-[1.02] sm:tracking-[-0.042em]">
             <WordReveal3D
               text="Engineered in obsidian. Built to dominate."
               align="left"
@@ -181,10 +181,45 @@ export function ServicesSection({
           </h2>
         </div>
 
-        {/* Mobile/Tablet Quick Switcher + Sticky 3D Stage */}
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
+        {/* Mobile/Tablet Real-Time 3D Artifact Stage (full 3D preserved on mobile!) */}
+        <Reveal3D rotateX={10} scale={0.9} y={28} className="mt-8 lg:hidden">
+          <div className="titanium-panel relative overflow-hidden rounded-[26px] p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#71717a]">
+                  Interactive 3D Artifact
+                </p>
+                <p className="truncate text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
+                  {activeFlagship.number} · {activeFlagship.title}
+                </p>
+              </div>
+              <div className="flex shrink-0 gap-1.5">
+                {flagships.map((f, i) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setActiveIndex(i)}
+                    className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition-all ${
+                      i === activeIndex
+                        ? "bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#09090b]"
+                        : "bg-black/[0.06] text-[#515154] dark:bg-white/[0.08] dark:text-[#a1a1aa]"
+                    }`}
+                  >
+                    {f.number}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="relative mt-2 h-[220px] w-full sm:h-[280px]">
+              <ServiceStage3D kind={activeFlagship.sculpture} />
+            </div>
+          </div>
+        </Reveal3D>
+
+        {/* Sticky Desktop 3D Stage + Interactive Chapters */}
+        <div className="mt-8 grid min-w-0 gap-6 sm:mt-12 sm:gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: 4 Interactive Service Chapters */}
-          <div className="space-y-6 lg:col-span-6 lg:space-y-12">
+          <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-6 lg:space-y-12">
             {flagships.map((exp, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -199,7 +234,7 @@ export function ServicesSection({
                     chapterRefs.current[idx] = el;
                   }}
                   onClick={() => setActiveIndex(idx)}
-                  className={`titanium-panel titanium-sheen relative cursor-pointer overflow-hidden rounded-[30px] p-7 transition-all duration-500 sm:p-9 lg:min-h-[420px] lg:flex lg:flex-col lg:justify-between ${
+                  className={`titanium-panel titanium-sheen relative cursor-pointer overflow-hidden rounded-[24px] p-5 transition-all duration-500 sm:rounded-[30px] sm:p-9 lg:min-h-[420px] lg:flex lg:flex-col lg:justify-between ${
                     isActive
                       ? "border-black/20 opacity-100 shadow-[0_38px_90px_-24px_rgba(0,0,0,0.4)] dark:border-white/25 dark:shadow-[0_42px_95px_-22px_rgba(0,0,0,0.98),inset_0_1px_0_rgba(255,255,255,0.22)]"
                       : "opacity-80 hover:opacity-100"
@@ -218,7 +253,7 @@ export function ServicesSection({
                     <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717a]">
                       {exp.eyebrow}
                     </p>
-                    <h3 className="titanium-text mt-2 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
+                    <h3 className="titanium-text mt-2 text-[clamp(1.45rem,4.6vw,2.25rem)] font-semibold leading-tight tracking-[-0.03em]">
                       {exp.title}
                     </h3>
                     <p className="mt-3 text-sm font-medium text-[#1d1d1f] sm:text-base dark:text-[#e4e4e7]">
@@ -270,7 +305,7 @@ export function ServicesSection({
             })}
           </div>
 
-          {/* Right Column: Sticky Real-Time React Three Fiber 3D Sculpture Stage (ZERO pin-spacer bugs!) */}
+          {/* Sticky Real-Time React Three Fiber 3D Sculpture Stage (Desktop) */}
           <div className="hidden lg:col-span-6 lg:block">
             <div className="sticky top-28">
               <div className="titanium-panel relative flex h-[560px] flex-col justify-between overflow-hidden rounded-[34px] p-7">

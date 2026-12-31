@@ -36,6 +36,15 @@ export function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   return (
     <>
       <motion.header
@@ -43,13 +52,13 @@ export function Navbar({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-[84px] transition-all duration-300 lg:h-[88px]",
+          "fixed inset-x-0 top-0 z-50 h-[76px] transition-all duration-300 sm:h-[84px] lg:h-[88px]",
           scrolled
-            ? "border-b border-black/[0.08] bg-[#f5f5f7]/85 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.09] dark:bg-[#030304]/85"
-            : "border-b border-transparent bg-[#f5f5f7]/35 backdrop-blur-md dark:bg-[#030304]/45"
+            ? "border-b border-black/[0.08] bg-[#f5f5f7]/88 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/[0.09] dark:bg-[#030304]/88"
+            : "border-b border-transparent bg-[#f5f5f7]/45 backdrop-blur-md dark:bg-[#030304]/50"
         )}
       >
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label={brandName}
@@ -57,7 +66,7 @@ export function Navbar({
           >
             <BrandLogo
               priority
-              className="h-[52px] w-auto sm:h-[58px] lg:h-[62px]"
+              className="h-[42px] w-auto min-[360px]:h-[46px] sm:h-[58px] lg:h-[62px]"
             />
           </Link>
 
@@ -79,7 +88,7 @@ export function Navbar({
               type="button"
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className="btn-graphite flex h-9 w-9 items-center justify-center rounded-full"
+              className="btn-graphite flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -106,7 +115,7 @@ export function Navbar({
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="btn-graphite flex h-9 w-9 items-center justify-center rounded-full md:hidden"
+              className="btn-graphite flex h-10 w-10 shrink-0 items-center justify-center rounded-full md:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -122,7 +131,8 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="titanium-panel fixed inset-x-4 top-[92px] z-40 rounded-3xl p-5 md:hidden"
+            data-lenis-prevent
+            className="titanium-panel fixed inset-x-3 top-[84px] z-40 max-h-[calc(100dvh-100px)] overflow-y-auto rounded-3xl p-4 sm:inset-x-4 sm:top-[92px] sm:p-5 md:hidden"
           >
             <nav className="flex flex-col gap-1">
               {NAV_LINKS.map((item) => (
@@ -130,7 +140,7 @@ export function Navbar({
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-[#1d1d1f] transition-colors hover:bg-black/5 dark:text-[#f5f5f7] dark:hover:bg-white/[0.06]"
+                  className="flex min-h-[44px] items-center rounded-xl px-4 py-3 text-sm font-medium text-[#1d1d1f] transition-colors hover:bg-black/5 dark:text-[#f5f5f7] dark:hover:bg-white/[0.06]"
                 >
                   {item.label}
                 </a>
@@ -138,7 +148,7 @@ export function Navbar({
               <Link
                 href="/admin"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-[#515154] hover:bg-black/5 dark:text-[#a1a1a6] dark:hover:bg-white/[0.06]"
+                className="flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-[#515154] hover:bg-black/5 dark:text-[#a1a1a6] dark:hover:bg-white/[0.06]"
               >
                 <Lock className="h-3.5 w-3.5" />
                 Admin Dashboard
@@ -147,7 +157,7 @@ export function Navbar({
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="btn-titanium mt-4 flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
+              className="btn-titanium mt-4 flex min-h-[46px] w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
             >
               {primaryLabel}
             </a>

@@ -40,10 +40,9 @@ export function TopScrollProgressBar() {
 }
 
 /**
- * Bidirectional GSAP ScrollTrigger 3D popup wrapper.
- * Scrolls DOWN -> rises from below, pops forward along Z-axis, scales 0.78 -> 1, straightens rotation.
- * Scrolls UP   -> smoothly reverses back into depth, shrinks, tilts softly.
- * Never gets stuck invisible because start opacity is 0.22 and scrub tracks exact scroll position.
+ * Responsive bidirectional GSAP ScrollTrigger 3D popup wrapper.
+ * Adapts perspective, translateZ, rotateX/Y, and trigger offsets for mobile viewports
+ * while preserving the COMPLETE 3D pop-out and reverse-on-scroll-up experience on every device.
  */
 export function Reveal3D({
   children,
@@ -71,16 +70,19 @@ export function Reveal3D({
     if (!el || reducedMotion()) return;
     ensureScrollTrigger();
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    // Desktop (>= 768px): full cinematic 3D popup parameters
+    mm.add("(min-width: 768px)", () => {
       gsap.fromTo(
         el,
         {
           y,
           z,
-          scale: Math.max(0.68, Math.min(scale, 0.92)),
+          scale: Math.max(0.7, Math.min(scale, 0.92)),
           rotateX,
           rotateY,
-          opacity: 0.22,
+          opacity: 0.24,
           transformPerspective: 1300,
           transformOrigin: "center bottom",
         },
@@ -95,28 +97,64 @@ export function Reveal3D({
           scrollTrigger: {
             trigger: el,
             start: "top 98%",
-            end: "top 52%",
-            scrub: 0.72,
+            end: "top 54%",
+            scrub: 0.65,
             invalidateOnRefresh: true,
           },
         }
       );
-    }, ref);
+    });
 
-    return () => ctx.revert();
+    // Mobile (< 768px): real 3D popup (rotateX, rotateY, translateZ, scale, reverse scrub)
+    // tuned to stay inside narrow 320px–430px viewports with zero clipping or off-screen drift
+    mm.add("(max-width: 767px)", () => {
+      gsap.fromTo(
+        el,
+        {
+          y: Math.min(y, 38),
+          z: Math.max(z, -65),
+          scale: Math.max(0.84, Math.min(scale + 0.08, 0.94)),
+          rotateX: Math.min(rotateX, 11),
+          rotateY: rotateY * 0.45,
+          opacity: 0.34,
+          transformPerspective: 920,
+          transformOrigin: "center bottom",
+        },
+        {
+          y: 0,
+          z: 0,
+          scale: 1,
+          rotateX: 0,
+          rotateY: 0,
+          opacity: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 97%",
+            end: "top 66%",
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
   }, [rotateX, rotateY, scale, y, z]);
 
   return (
-    <div ref={ref} className={cn("transform-gpu will-change-transform", className)}>
+    <div
+      ref={ref}
+      className={cn("min-w-0 max-w-full transform-gpu will-change-transform", className)}
+    >
       {children}
     </div>
   );
 }
 
 /**
- * Bidirectional 3D Tilt/Unfold Stage wrapper (used for Hero Ecosystem, Services chapters,
- * Industries spotlight, Projects showcase, and Contact panel).
- * Plays forward scrolling down AND smoothly retreats scrolling back up.
+ * Responsive bidirectional 3D Tilt/Unfold Stage wrapper.
+ * Plays forward scrolling down AND smoothly retreats scrolling back up on both mobile & desktop.
  */
 export function ScrollTiltFrame({
   children,
@@ -138,13 +176,15 @@ export function ScrollTiltFrame({
     if (!el || reducedMotion()) return;
     ensureScrollTrigger();
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
       gsap.fromTo(
         el,
         {
           y: yFrom,
           z: -120,
-          scale: Math.max(0.68, Math.min(scaleFrom, 0.92)),
+          scale: Math.max(0.7, Math.min(scaleFrom, 0.92)),
           rotateX: rotateFrom,
           opacity: 0.28,
           transformPerspective: 1400,
@@ -160,19 +200,52 @@ export function ScrollTiltFrame({
           scrollTrigger: {
             trigger: el,
             start: "top 97%",
-            end: "top 44%",
-            scrub: 0.78,
+            end: "top 46%",
+            scrub: 0.7,
             invalidateOnRefresh: true,
           },
         }
       );
-    }, ref);
+    });
 
-    return () => ctx.revert();
+    mm.add("(max-width: 767px)", () => {
+      gsap.fromTo(
+        el,
+        {
+          y: Math.min(yFrom, 36),
+          z: -60,
+          scale: Math.max(0.86, Math.min(scaleFrom + 0.08, 0.94)),
+          rotateX: Math.min(rotateFrom, 10),
+          opacity: 0.36,
+          transformPerspective: 960,
+          transformOrigin: "center top",
+        },
+        {
+          y: 0,
+          z: 0,
+          scale: 1,
+          rotateX: 0,
+          opacity: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 97%",
+            end: "top 64%",
+            scrub: 0.45,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
   }, [rotateFrom, scaleFrom, yFrom]);
 
   return (
-    <div ref={ref} className={cn("transform-gpu will-change-transform", className)}>
+    <div
+      ref={ref}
+      className={cn("min-w-0 max-w-full transform-gpu will-change-transform", className)}
+    >
       {children}
     </div>
   );
@@ -180,7 +253,7 @@ export function ScrollTiltFrame({
 
 /**
  * Word-by-word 3D perspective editorial headline reveal.
- * Hero uses `immediate`; below-fold headings use bidirectional GSAP ScrollTrigger scrub.
+ * Safely wraps long words on 320px–430px screens and scrubs bidirectionally below fold.
  */
 export function WordReveal3D({
   text,
@@ -206,16 +279,18 @@ export function WordReveal3D({
     if (!el || reducedMotion()) return;
     ensureScrollTrigger();
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const setup = (mobile: boolean) => {
       const spans = el.querySelectorAll<HTMLElement>("[data-word-3d]");
       gsap.fromTo(
         spans,
         {
-          yPercent: 72,
-          rotateX: 34,
-          scale: 0.88,
-          opacity: 0.18,
-          transformPerspective: 1000,
+          yPercent: mobile ? 55 : 72,
+          rotateX: mobile ? 22 : 34,
+          scale: mobile ? 0.92 : 0.88,
+          opacity: 0.24,
+          transformPerspective: mobile ? 760 : 1000,
           transformOrigin: "center bottom",
         },
         {
@@ -223,27 +298,30 @@ export function WordReveal3D({
           rotateX: 0,
           scale: 1,
           opacity: 1,
-          stagger: 0.06,
+          stagger: mobile ? 0.04 : 0.06,
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 96%",
-            end: "top 58%",
-            scrub: 0.65,
+            start: mobile ? "top 97%" : "top 96%",
+            end: mobile ? "top 68%" : "top 58%",
+            scrub: mobile ? 0.4 : 0.6,
             invalidateOnRefresh: true,
           },
         }
       );
-    }, containerRef);
+    };
 
-    return () => ctx.revert();
+    mm.add("(min-width: 768px)", () => setup(false));
+    mm.add("(max-width: 767px)", () => setup(true));
+
+    return () => mm.revert();
   }, [immediate, text]);
 
   return (
     <span
       ref={containerRef}
       className={cn(
-        "inline-flex flex-wrap gap-x-[0.25em] gap-y-[0.06em]",
+        "inline-flex max-w-full flex-wrap gap-x-[0.24em] gap-y-[0.06em]",
         align === "center" ? "justify-center" : "justify-start",
         className
       )}
@@ -251,26 +329,26 @@ export function WordReveal3D({
       {words.map((word, idx) => (
         <span
           key={`${word}-${idx}`}
-          className="inline-block overflow-hidden pb-[0.08em] [perspective:900px]"
+          className="inline-block max-w-full overflow-hidden pb-[0.08em] [perspective:900px]"
         >
           {immediate ? (
             <motion.span
-              initial={{ opacity: 0, y: "85%", rotateX: 36, scale: 0.9 }}
+              initial={{ opacity: 0, y: "80%", rotateX: 32, scale: 0.92 }}
               animate={{ opacity: 1, y: "0%", rotateX: 0, scale: 1 }}
               transition={{
-                duration: 0.72,
-                delay: delay + idx * 0.05,
+                duration: 0.68,
+                delay: delay + idx * 0.045,
                 ease: [0.22, 1, 0.36, 1],
               }}
               style={{ transformOrigin: "center bottom" }}
-              className={cn("inline-block will-change-transform", wordClassName)}
+              className={cn("inline-block max-w-full break-words will-change-transform", wordClassName)}
             >
               {word}
             </motion.span>
           ) : (
             <span
               data-word-3d
-              className={cn("inline-block will-change-transform", wordClassName)}
+              className={cn("inline-block max-w-full break-words will-change-transform", wordClassName)}
             >
               {word}
             </span>
@@ -282,12 +360,12 @@ export function WordReveal3D({
 }
 
 /**
- * Bidirectional 3D image zoom-out wrapper: images emerge from deep perspective into final frame.
+ * Bidirectional vertical parallax float wrapper.
  */
 export function DepthParallax({
   children,
   className,
-  offsetY = 26,
+  offsetY = 20,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -303,7 +381,8 @@ export function DepthParallax({
     if (!el || reducedMotion()) return;
     ensureScrollTrigger();
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
       gsap.fromTo(
         el,
         { y: offsetY },
@@ -314,13 +393,29 @@ export function DepthParallax({
             trigger: el,
             start: "top bottom",
             end: "bottom top",
-            scrub: 0.6,
+            scrub: 0.55,
           },
         }
       );
-    }, ref);
+    });
+    mm.add("(max-width: 767px)", () => {
+      gsap.fromTo(
+        el,
+        { y: offsetY * 0.5 },
+        {
+          y: -offsetY * 0.5,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.4,
+          },
+        }
+      );
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [offsetY]);
 
   return (
@@ -331,7 +426,7 @@ export function DepthParallax({
 }
 
 /**
- * Crisp damped spring 3D popup modal with Esc close and Lenis scroll lock attribute.
+ * Crisp damped spring 3D popup modal with mobile-safe viewport margins, Esc close, and Lenis lock.
  */
 export function Popup3DPanel({
   open,
@@ -346,11 +441,16 @@ export function Popup3DPanel({
 }) {
   useEffect(() => {
     if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open, onClose]);
 
   return (
@@ -363,18 +463,18 @@ export function Popup3DPanel({
           transition={{ duration: 0.2 }}
           onClick={onClose}
           data-lenis-prevent
-          style={{ perspective: 1400 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-2xl"
+          style={{ perspective: 1200 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-2xl sm:p-4"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 28, rotateX: 12 }}
+            initial={{ opacity: 0, scale: 0.9, y: 24, rotateX: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 18, rotateX: -8 }}
+            exit={{ opacity: 0, scale: 0.94, y: 16, rotateX: -8 }}
             transition={{ type: "spring", stiffness: 280, damping: 28, mass: 0.85 }}
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
             className={cn(
-              "titanium-panel relative max-h-[90vh] w-full overflow-y-auto rounded-[32px] shadow-[0_60px_140px_-24px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.22)]",
+              "titanium-panel relative max-h-[88dvh] w-full overflow-y-auto overscroll-contain rounded-[24px] shadow-[0_60px_140px_-24px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.22)] sm:max-h-[90vh] sm:rounded-[32px]",
               maxWidthClass
             )}
           >

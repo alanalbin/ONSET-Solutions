@@ -25,13 +25,13 @@ export function IndustriesSection({
   if (!active) return null;
 
   return (
-    <section id="industries" className="band-obsidian relative scroll-mt-20 py-24 sm:py-32">
+    <section id="industries" className="band-obsidian relative scroll-mt-20 overflow-x-clip py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#86868b]">
             Sector Architecture
           </p>
-          <h2 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.038em] sm:text-5xl lg:text-6xl">
+          <h2 className="mt-4 text-[clamp(1.85rem,5vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.036em] sm:leading-[1.06] sm:tracking-[-0.038em]">
             <WordReveal3D text={headline} wordClassName="titanium-text" />
           </h2>
           <Reveal3D delay={0.12} rotateX={8} y={20} scale={0.96}>
@@ -43,7 +43,7 @@ export function IndustriesSection({
 
         {/* Sleek anodized pill selector bar */}
         <Reveal3D delay={0.08} rotateX={12} y={24} scale={0.96} className="mt-12 flex justify-center">
-          <div className="inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-full border border-black/[0.08] bg-black/[0.03] p-1.5 backdrop-blur-xl dark:border-white/[0.1] dark:bg-white/[0.04]">
+          <div className="inline-flex max-w-full flex-wrap justify-center gap-1 rounded-[24px] border border-black/[0.08] bg-black/[0.03] p-1.5 backdrop-blur-xl sm:gap-1.5 sm:rounded-full dark:border-white/[0.1] dark:bg-white/[0.04]">
             {industries.map((ind) => {
               const isSelected = ind.id === active.id;
               return (
@@ -81,7 +81,7 @@ export function IndustriesSection({
               exit={{ opacity: 0, rotateX: 9, scale: 0.95, y: -14, filter: "blur(4px)" }}
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformPerspective: 1300, transformStyle: "preserve-3d" }}
-              className="titanium-panel titanium-sheen relative overflow-hidden rounded-[32px] p-8 sm:p-12"
+              className="titanium-panel titanium-sheen relative overflow-hidden rounded-[24px] p-5 sm:rounded-[32px] sm:p-10 lg:p-12"
             >
               <div className="pointer-events-none absolute -top-28 right-1/4 h-56 w-96 rounded-full bg-white/[0.06] blur-[100px]" />
 
@@ -96,7 +96,7 @@ export function IndustriesSection({
                     </span>
                   </div>
 
-                  <h3 className="titanium-text mt-6 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">
+                  <h3 className="titanium-text mt-5 text-[clamp(1.65rem,4.5vw,2.25rem)] font-semibold tracking-[-0.032em] sm:mt-6">
                     {active.name}
                   </h3>
                   <p className="mt-3 text-base font-medium text-[#1d1d1f] dark:text-[#e5e5ea]">

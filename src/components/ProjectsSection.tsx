@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ExternalLink, Layers, X } from "lucide-react";
 import { Magnetic, TiltCard } from "@/components/TitaniumPrimitives";
-import { Popup3DPanel, Reveal3D, ScrollTiltFrame, WordReveal3D } from "@/components/Scroll3D";
+import { Popup3DPanel, Reveal3D, WordReveal3D } from "@/components/Scroll3D";
 import type { ProjectItem } from "@/types";
 import { isSafeUrl } from "@/lib/utils";
 
@@ -38,14 +38,14 @@ export function ProjectsSection({
   };
 
   return (
-    <section id="projects" className="band-graphite relative scroll-mt-20 py-24 sm:py-32">
+    <section id="projects" className="band-graphite relative scroll-mt-20 overflow-x-clip py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#86868b]">
               Selected Work
             </p>
-            <h2 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.038em] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 text-[clamp(1.85rem,5vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.036em] sm:leading-[1.06] sm:tracking-[-0.038em]">
               <WordReveal3D text={headline} align="left" wordClassName="titanium-text" />
             </h2>
             <Reveal3D delay={0.1} rotateX={8} y={20} scale={0.96}>
@@ -106,21 +106,21 @@ export function ProjectsSection({
           </div>
         </div>
 
-        {/* Smooth Horizontal 3D Project Showcase with ScrollTiltFrame popup */}
-        <ScrollTiltFrame rotateFrom={12} scaleFrom={0.82} yFrom={48} className="mt-12">
+        {/* Smooth Horizontal 3D Project Showcase (isolated from outer rotateX for buttery mobile touch swipe) */}
         <div
           ref={scrollerRef}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          data-lenis-prevent
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-1 pb-6 touch-pan-x sm:mt-12 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-overflow-scrolling:touch]"
         >
           {filtered.map((project, idx) => (
             <Reveal3D
               key={project.id}
-              rotateX={15}
-              rotateY={idx % 2 === 0 ? 5 : -5}
-              scale={0.76}
-              y={64}
-              z={-120}
-              className="w-[86vw] shrink-0 snap-start sm:w-[440px] lg:w-[460px]"
+              rotateX={14}
+              rotateY={idx % 2 === 0 ? 4 : -4}
+              scale={0.82}
+              y={44}
+              z={-90}
+              className="w-[min(86vw,360px)] shrink-0 snap-start sm:w-[420px] lg:w-[460px]"
             >
               <TiltCard
                 maxTilt={3.6}
@@ -184,7 +184,6 @@ export function ProjectsSection({
             </Reveal3D>
           ))}
         </div>
-        </ScrollTiltFrame>
       </div>
 
       {/* 3D Pop-Out Case Study Modal */}

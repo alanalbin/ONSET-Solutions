@@ -31,14 +31,14 @@ export function ProcessSection({
     <section
       id="process"
       ref={sectionRef}
-      className="band-obsidian relative scroll-mt-20 py-24 sm:py-32"
+      className="band-obsidian relative scroll-mt-20 overflow-x-clip py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-[#86868b]">
             Methodology
           </p>
-          <h2 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-[-0.038em] sm:text-5xl lg:text-6xl">
+          <h2 className="mt-4 text-[clamp(1.85rem,5vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.036em] sm:leading-[1.06] sm:tracking-[-0.038em]">
             <WordReveal3D text={headline} wordClassName="titanium-text" />
           </h2>
           <Reveal3D delay={0.1} rotateX={8} y={20} scale={0.96}>
@@ -71,7 +71,7 @@ export function ProcessSection({
                 rotateX={14}
                 scale={0.92}
                 y={36}
-                className={`group relative flex flex-col justify-between p-8 transition-colors hover:bg-black/[0.025] sm:p-10 dark:hover:bg-white/[0.035] ${
+                className={`group relative flex flex-col justify-between p-6 transition-colors hover:bg-black/[0.025] sm:p-9 lg:p-10 dark:hover:bg-white/[0.035] ${
                   idx < 3 ? "lg:border-b lg:border-black/[0.08] dark:lg:border-white/[0.08]" : ""
                 } ${idx % 3 !== 2 ? "lg:border-r lg:border-black/[0.08] dark:lg:border-white/[0.08]" : ""}`}
               >
